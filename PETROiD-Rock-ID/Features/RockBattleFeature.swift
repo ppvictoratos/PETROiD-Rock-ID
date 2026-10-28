@@ -61,6 +61,7 @@ struct RockBattleFeature {
     @Dependency(\.soundClient) var soundClient
     @Dependency(\.nearbyClient) var nearbyClient
     @Dependency(\.imageClassifier) var imageClassifier
+    @Dependency(\.rockTypeClassifier) var rockTypeClassifier
     @Dependency(\.continuousClock) var clock
     @Dependency(\.uuid) var uuid
     @Dependency(\.date) var date
@@ -113,7 +114,7 @@ struct RockBattleFeature {
                     try await clock.sleep(for: Self.identifyingDelay)
                     let species: RockSpecies
                     switch await imageClassifier.classify(imageData) {
-                    case .rock: species = rockCatalog.identify()
+                    case .rock: species = await rockTypeClassifier.identify(imageData) ?? rockCatalog.identify()
                     case .person: species = .homosapien
                     case .scissors: species = .scissors
                     case .notARock:

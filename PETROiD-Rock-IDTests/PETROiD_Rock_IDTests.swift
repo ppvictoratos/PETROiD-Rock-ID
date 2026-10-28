@@ -158,6 +158,7 @@ final class RockBattleFeatureTests: XCTestCase {
             $0.uuid = .constant(fixedID)
             $0.date = .constant(fixedDate)
             $0.imageClassifier.classify = { _ in .rock }
+            $0.rockTypeClassifier.identify = { _ in nil }
             $0.rockCatalog.identify = { granite }
             $0.rockPersistence.insert = { _ in }
         }
@@ -201,6 +202,7 @@ final class RockBattleFeatureTests: XCTestCase {
             $0.uuid = .constant(UUID(42))
             $0.date = .constant(Date(timeIntervalSince1970: 1_000))
             $0.imageClassifier.classify = { _ in classification }
+            $0.rockTypeClassifier.identify = { _ in nil }
             $0.rockCatalog.identify = { granite }
             $0.rockPersistence.insert = { _ in }
         }
@@ -250,6 +252,39 @@ final class RockBattleFeatureTests: XCTestCase {
                 XCTAssertLessThan(egg.hardnessValue, rock.hardnessValue, "\(egg.name) must lose to \(rock.name)")
             }
         }
+    }
+
+    func testRockTypeModelResultTakesPrecedenceOverCatalogFallback() async {
+        let clock = TestClock()
+        let store = TestStore(initialState: RockBattleFeature.State()) {
+            RockBattleFeature()
+        } withDependencies: {
+            $0.continuousClock = clock
+            $0.uuid = .constant(UUID(42))
+            $0.date = .constant(Date(timeIntervalSince1970: 1_000))
+            $0.imageClassifier.classify = { _ in .rock }
+            $0.rockTypeClassifier.identify = { _ in basalt }
+            $0.rockCatalog.identify = { XCTFail("fallback should not run when the model answers"); return granite }
+            $0.rockPersistence.insert = { _ in }
+        }
+        await store.send(.photoCaptured(Data([1]))) {
+            $0.isIdentifying = true
+            $0.pendingImageData = Data([1])
+        }
+        await clock.advance(by: RockBattleFeature.identifyingDelay)
+        await store.receive(\.identificationFinished) {
+            $0.isIdentifying = false
+            $0.pendingImageData = nil
+            $0.rocks = [RockRecord(id: UUID(42), name: "Basalt", mohsMin: 5, mohsMax: 6, hardnessValue: 5.5,
+                                   imageData: Data([1]), wins: 0, dateAdded: Date(timeIntervalSince1970: 1_000))]
+            $0.stagedRockID = UUID(42)
+        }
+    }
+
+    func testModelLabelMatchingIsCaseInsensitiveAndConfidenceGated() {
+        XCTAssertEqual(RockSpecies.match(label: "basalt", confidence: 0.9)?.name, "Basalt")
+        XCTAssertNil(RockSpecies.match(label: "Basalt", confidence: 0.3), "low confidence must not guess")
+        XCTAssertNil(RockSpecies.match(label: "Moonrock", confidence: 0.99), "labels outside the catalog are ignored")
     }
 
     func testCancelingCameraDoesNotStartIdentification() async {
