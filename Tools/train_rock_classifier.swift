@@ -18,7 +18,14 @@ guard CommandLine.arguments.count == 3 else {
 let dataset = URL(fileURLWithPath: CommandLine.arguments[1])
 let output = URL(fileURLWithPath: CommandLine.arguments[2])
 
-let classifier = try MLImageClassifier(trainingData: .labeledDirectories(at: dataset))
+// Phone photos vary in angle, lighting and framing, so augment and train longer than the defaults.
+let parameters = MLImageClassifier.ModelParameters(
+    validation: .split(strategy: .automatic),
+    maxIterations: 100,
+    augmentation: [.crop, .rotation, .blur, .exposure, .noise, .flip],
+    algorithm: .transferLearning(featureExtractor: .scenePrint(revision: 2), classifier: .logisticRegressor)
+)
+let classifier = try MLImageClassifier(trainingData: .labeledDirectories(at: dataset), parameters: parameters)
 print("Training accuracy: \(100 - classifier.trainingMetrics.classificationError * 100)%")
 print("Validation accuracy: \(100 - classifier.validationMetrics.classificationError * 100)%")
 try classifier.write(to: output)
