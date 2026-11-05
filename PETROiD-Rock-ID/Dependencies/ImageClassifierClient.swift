@@ -47,7 +47,8 @@ extension ImageClassification {
     static let personThreshold = 0.5
     static let scissorsThreshold = 0.4
     /// Deliberately lenient: a false rejection of a real rock photo is worse than letting an odd one through.
-    static let rockThreshold = 0.1
+    /// Measured on held-out rock photos: 0.10 wrongly rejected 23%, 0.02 rejects 10%.
+    static let rockThreshold = 0.02
 
     /// Pure mapping from Vision's (identifier, confidence) pairs so it can be tested without Vision.
     /// The strongest matching category wins, so a person holding a rock only counts as a person

@@ -80,7 +80,7 @@ final class ImageClassificationTests: XCTestCase {
     }
 
     func testUnrelatedPhotoIsNotARock() {
-        XCTAssertEqual(ImageClassification(observations: [("adult_cat", 0.9), ("rocks", 0.02)]), .notARock)
+        XCTAssertEqual(ImageClassification(observations: [("adult_cat", 0.9), ("rocks", 0.01)]), .notARock)
         XCTAssertEqual(ImageClassification(observations: []), .notARock)
     }
 }
@@ -281,10 +281,9 @@ final class RockBattleFeatureTests: XCTestCase {
         }
     }
 
-    func testModelLabelMatchingIsCaseInsensitiveAndConfidenceGated() {
-        XCTAssertEqual(RockSpecies.match(label: "basalt", confidence: 0.9)?.name, "Basalt")
-        XCTAssertNil(RockSpecies.match(label: "Basalt", confidence: 0.3), "low confidence must not guess")
-        XCTAssertNil(RockSpecies.match(label: "Moonrock", confidence: 0.99), "labels outside the catalog are ignored")
+    func testModelLabelMatchingIsCaseInsensitiveAndIgnoresUnknownLabels() {
+        XCTAssertEqual(RockSpecies.match(label: "basalt")?.name, "Basalt")
+        XCTAssertNil(RockSpecies.match(label: "Moonrock"), "labels outside the catalog are ignored")
     }
 
     func testCancelingCameraDoesNotStartIdentification() async {
