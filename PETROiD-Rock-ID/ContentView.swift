@@ -8,7 +8,7 @@ import SwiftUI
 import UIKit
 
 struct ContentView: View {
-    let store: StoreOf<RockBattleFeature>
+    @Bindable var store: StoreOf<RockBattleFeature>
 
     var body: some View {
         ZStack {
@@ -46,6 +46,9 @@ struct ContentView: View {
             )
             .ignoresSafeArea()
         }
+        .sheet(item: $store.scope(state: \.contribution, action: \.contribution)) { contributionStore in
+            ContributionView(store: contributionStore, onClose: { store.send(.contribution(.dismiss)) })
+        }
         .alert(
             "That doesn't look like a rock",
             isPresented: Binding(
@@ -76,6 +79,15 @@ struct ContentView: View {
             .tracking(-1)
             .foregroundStyle(Color.rockPrimary)
             .padding(.top, 8)
+            .frame(maxWidth: .infinity)
+            .overlay(alignment: .trailing) {
+                Button { store.send(.contributeTapped) } label: {
+                    Image(systemName: "photo.badge.plus")
+                        .font(.system(size: 20, weight: .semibold))
+                        .foregroundStyle(Color.rockOnSurfaceVariant)
+                }
+                .accessibilityLabel("Contribute to the training set")
+            }
     }
 
     private var rosterGrid: some View {

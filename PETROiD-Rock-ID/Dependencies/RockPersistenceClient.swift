@@ -16,7 +16,7 @@ struct RockPersistenceClient: Sendable {
 
 extension RockPersistenceClient: DependencyKey {
     static let liveValue: RockPersistenceClient = {
-        let store = SwiftDataRockStore()
+        let store = SwiftDataRockStore.shared
         return RockPersistenceClient(
             fetchAll: { try await store.fetchAll() },
             insert: { try await store.insert($0) },

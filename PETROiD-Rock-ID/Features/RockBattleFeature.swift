@@ -19,6 +19,7 @@ struct RockBattleFeature {
 
     @ObservableState
     struct State: Equatable {
+        @Presents var contribution: ContributionFeature.State?
         var rocks: IdentifiedArrayOf<RockRecord> = []
         var stagedRockID: RockRecord.ID?
         var isShowingCamera = false
@@ -44,6 +45,8 @@ struct RockBattleFeature {
         case nearbyUpdated(Bool)
         case identificationRejected
         case notARockAlertDismissed
+        case contributeTapped
+        case contribution(PresentationAction<ContributionFeature.Action>)
         case battleButtonTapped
         case battleFinished(opponent: RockSpecies, playerWon: Bool, resultID: UUID)
         case battleResultDismissed
@@ -152,6 +155,15 @@ struct RockBattleFeature {
                 state.isShowingNotARockAlert = false
                 return .none
 
+            case .contributeTapped:
+                state.contribution = ContributionFeature.State(
+                    candidates: IdentifiedArray(uniqueElements: state.rocks.filter(ContributionFeature.isContributable))
+                )
+                return .none
+
+            case .contribution:
+                return .none
+
             case .battleButtonTapped:
                 guard let playerRock = state.stagedRock, state.isOpponentNearby, !state.isBattling else { return .none }
                 state.isBattling = true
@@ -196,6 +208,9 @@ struct RockBattleFeature {
                 state.battleResult = nil
                 return .none
             }
+        }
+        .ifLet(\.$contribution, action: \.contribution) {
+            ContributionFeature()
         }
     }
 }

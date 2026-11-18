@@ -7,18 +7,20 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		99220F21006E57729BD75975 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 29421D143D330963AC11054E /* ComposableArchitecture */; };
-		2CE092A8CAAD51B9F87FE6F6 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 29421D143D330963AC11054E /* ComposableArchitecture */; };
-		80D6AC0EB3BDC18AE62DEBB5 /* Dependencies in Frameworks */ = {isa = PBXBuildFile; productRef = 8F001FCE62C4F3FDB55965D2 /* Dependencies */; };
-		46744CF822C0EBE69DB1D5B0 /* Dependencies in Frameworks */ = {isa = PBXBuildFile; productRef = 8F001FCE62C4F3FDB55965D2 /* Dependencies */; };
-		7CC2FE1778D8D5023E0EFA42 /* CasePaths in Frameworks */ = {isa = PBXBuildFile; productRef = F510581328DADCE2C0B4B3E0 /* CasePaths */; };
 		1370A43664C886668F09E851 /* CasePaths in Frameworks */ = {isa = PBXBuildFile; productRef = F510581328DADCE2C0B4B3E0 /* CasePaths */; };
-		BF683EDA957F3BD1286A3054 /* IdentifiedCollections in Frameworks */ = {isa = PBXBuildFile; productRef = 365F5DCB14DEDA20EA0982EE /* IdentifiedCollections */; };
-		52EBE8E53BA97C2AE506BEF5 /* IdentifiedCollections in Frameworks */ = {isa = PBXBuildFile; productRef = 365F5DCB14DEDA20EA0982EE /* IdentifiedCollections */; };
+		2CE092A8CAAD51B9F87FE6F6 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 29421D143D330963AC11054E /* ComposableArchitecture */; };
 		2E5FF530C1ECD2E3B1311A06 /* IssueReporting in Frameworks */ = {isa = PBXBuildFile; productRef = FB17B3658EBBEF7188C719A9 /* IssueReporting */; };
-		D5F00592113A592D5520D5C9 /* IssueReporting in Frameworks */ = {isa = PBXBuildFile; productRef = FB17B3658EBBEF7188C719A9 /* IssueReporting */; };
-		D0E9769FB108634167463456 /* Clocks in Frameworks */ = {isa = PBXBuildFile; productRef = 988D7E1613E997583350E629 /* Clocks */; };
+		AA11BB22CC33DD44EE550001 /* PerceptionCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA11BB22CC33DD44EE550003 /* PerceptionCore */; };
+		AA11BB22CC33DD44EE550002 /* PerceptionCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA11BB22CC33DD44EE550003 /* PerceptionCore */; };
+		46744CF822C0EBE69DB1D5B0 /* Dependencies in Frameworks */ = {isa = PBXBuildFile; productRef = 8F001FCE62C4F3FDB55965D2 /* Dependencies */; };
+		52EBE8E53BA97C2AE506BEF5 /* IdentifiedCollections in Frameworks */ = {isa = PBXBuildFile; productRef = 365F5DCB14DEDA20EA0982EE /* IdentifiedCollections */; };
+		7CC2FE1778D8D5023E0EFA42 /* CasePaths in Frameworks */ = {isa = PBXBuildFile; productRef = F510581328DADCE2C0B4B3E0 /* CasePaths */; };
+		80D6AC0EB3BDC18AE62DEBB5 /* Dependencies in Frameworks */ = {isa = PBXBuildFile; productRef = 8F001FCE62C4F3FDB55965D2 /* Dependencies */; };
+		99220F21006E57729BD75975 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 29421D143D330963AC11054E /* ComposableArchitecture */; };
 		A2374E37ECAEEC066EB981BD /* Clocks in Frameworks */ = {isa = PBXBuildFile; productRef = 988D7E1613E997583350E629 /* Clocks */; };
+		BF683EDA957F3BD1286A3054 /* IdentifiedCollections in Frameworks */ = {isa = PBXBuildFile; productRef = 365F5DCB14DEDA20EA0982EE /* IdentifiedCollections */; };
+		D0E9769FB108634167463456 /* Clocks in Frameworks */ = {isa = PBXBuildFile; productRef = 988D7E1613E997583350E629 /* Clocks */; };
+		D5F00592113A592D5520D5C9 /* IssueReporting in Frameworks */ = {isa = PBXBuildFile; productRef = FB17B3658EBBEF7188C719A9 /* IssueReporting */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -71,6 +73,7 @@
 				7CC2FE1778D8D5023E0EFA42 /* CasePaths in Frameworks */,
 				BF683EDA957F3BD1286A3054 /* IdentifiedCollections in Frameworks */,
 				2E5FF530C1ECD2E3B1311A06 /* IssueReporting in Frameworks */,
+				AA11BB22CC33DD44EE550001 /* PerceptionCore in Frameworks */,
 				D0E9769FB108634167463456 /* Clocks in Frameworks */,
 			);
 		};
@@ -82,6 +85,7 @@
 				1370A43664C886668F09E851 /* CasePaths in Frameworks */,
 				52EBE8E53BA97C2AE506BEF5 /* IdentifiedCollections in Frameworks */,
 				D5F00592113A592D5520D5C9 /* IssueReporting in Frameworks */,
+				AA11BB22CC33DD44EE550002 /* PerceptionCore in Frameworks */,
 				A2374E37ECAEEC066EB981BD /* Clocks in Frameworks */,
 			);
 		};
@@ -136,6 +140,7 @@
 				F510581328DADCE2C0B4B3E0 /* CasePaths */,
 				365F5DCB14DEDA20EA0982EE /* IdentifiedCollections */,
 				FB17B3658EBBEF7188C719A9 /* IssueReporting */,
+				AA11BB22CC33DD44EE550003 /* PerceptionCore */,
 				988D7E1613E997583350E629 /* Clocks */,
 			);
 			productName = "PETROiD-Rock-ID";
@@ -165,6 +170,7 @@
 				F510581328DADCE2C0B4B3E0 /* CasePaths */,
 				365F5DCB14DEDA20EA0982EE /* IdentifiedCollections */,
 				FB17B3658EBBEF7188C719A9 /* IssueReporting */,
+				AA11BB22CC33DD44EE550003 /* PerceptionCore */,
 				988D7E1613E997583350E629 /* Clocks */,
 			);
 			productName = "PETROiD-Rock-IDTests";
@@ -325,9 +331,9 @@
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 5R6CF59GRY;
+				EAGER_LINKING = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				EAGER_LINKING = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -419,8 +425,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 5R6CF59GRY;
-				ENABLE_PREVIEWS = YES;
 				ENABLE_DEBUG_DYLIB = NO;
+				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "PETROiD needs camera access to scan and identify the rock in front of you.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "PETROiD uses your photo library to identify a rock photo when a camera isn't available.";
@@ -598,6 +604,7 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		10D838095D1C2C84D090F962 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -615,33 +622,37 @@
 			package = 10D838095D1C2C84D090F962 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
 			productName = ComposableArchitecture;
 		};
-		8F001FCE62C4F3FDB55965D2 /* Dependencies */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 10D838095D1C2C84D090F962 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
-			productName = Dependencies;
-		};
-		F510581328DADCE2C0B4B3E0 /* CasePaths */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 10D838095D1C2C84D090F962 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
-			productName = CasePaths;
-		};
 		365F5DCB14DEDA20EA0982EE /* IdentifiedCollections */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 10D838095D1C2C84D090F962 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
 			productName = IdentifiedCollections;
 		};
-		FB17B3658EBBEF7188C719A9 /* IssueReporting */ = {
+		8F001FCE62C4F3FDB55965D2 /* Dependencies */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 10D838095D1C2C84D090F962 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
-			productName = IssueReporting;
+			productName = Dependencies;
 		};
 		988D7E1613E997583350E629 /* Clocks */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 10D838095D1C2C84D090F962 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
 			productName = Clocks;
 		};
+		F510581328DADCE2C0B4B3E0 /* CasePaths */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 10D838095D1C2C84D090F962 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
+			productName = CasePaths;
+		};
+		FB17B3658EBBEF7188C719A9 /* IssueReporting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 10D838095D1C2C84D090F962 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
+			productName = IssueReporting;
+		};
+		AA11BB22CC33DD44EE550003 /* PerceptionCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 10D838095D1C2C84D090F962 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
+			productName = PerceptionCore;
+		};
 /* End XCSwiftPackageProductDependency section */
-
 	};
 	rootObject = 1A8F1C19305CE60F00F8F90E /* Project object */;
 	validationLevel = 1;
