@@ -57,8 +57,24 @@ struct ContentView: View {
             )
         ) {
             Button("OK", role: .cancel) {}
+            Button("It is a rock") { store.send(.overrideRejectedAsRock) }
         } message: {
-            Text("Try another photo with the rock in clear view.")
+            Text("Try another photo with the rock in clear view, or tell PETROiD it is a rock.")
+        }
+        .confirmationDialog(
+            "What kind of rock is it?",
+            isPresented: Binding(
+                get: { store.isPickingOverrideSpecies },
+                set: { if !$0 { store.send(.overrideCancelled) } }
+            ),
+            titleVisibility: .visible
+        ) {
+            ForEach(ContributionFeature.labelChoices, id: \.self) { name in
+                Button(name) { store.send(.overrideSpeciesChosen(name)) }
+            }
+            Button("Cancel", role: .cancel) { store.send(.overrideCancelled) }
+        } message: {
+            Text("It joins your roster. To help train the model, add it from the contribution screen.")
         }
         .confirmationDialog(
             "Delete this rock?",

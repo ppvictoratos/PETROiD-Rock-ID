@@ -26,6 +26,9 @@ struct RockBattleFeature {
         var isIdentifying = false
         var pendingImageData: Data?
         var isShowingNotARockAlert = false
+        /// The photo Vision rejected, kept so the user can override the rejection.
+        var rejectedImageData: Data?
+        var isPickingOverrideSpecies = false
         var rockPendingDeletion: RockRecord.ID?
         var isBattling = false
         var isOpponentNearby = false
@@ -44,8 +47,11 @@ struct RockBattleFeature {
         case photoCaptured(Data)
         case identificationFinished(species: RockSpecies, imageData: Data, id: UUID, dateAdded: Date)
         case nearbyUpdated(Bool)
-        case identificationRejected
+        case identificationRejected(Data)
         case notARockAlertDismissed
+        case overrideRejectedAsRock
+        case overrideSpeciesChosen(String)
+        case overrideCancelled
         case deleteRequested(RockRecord.ID)
         case deleteCancelled
         case deleteConfirmed
@@ -114,6 +120,7 @@ struct RockBattleFeature {
             case let .photoCaptured(imageData):
                 state.isShowingCamera = false
                 state.pendingImageData = imageData
+                state.rejectedImageData = nil
                 state.isIdentifying = true
                 let newID = uuid()
                 let capturedDate = date()
@@ -125,7 +132,7 @@ struct RockBattleFeature {
                     case .person: species = .homosapien
                     case .scissors: species = .scissors
                     case .notARock:
-                        await send(.identificationRejected)
+                        await send(.identificationRejected(imageData))
                         return
                     }
                     await send(.identificationFinished(species: species, imageData: imageData, id: newID, dateAdded: capturedDate))
@@ -149,14 +156,42 @@ struct RockBattleFeature {
                 state.isIdentifying = false
                 return .run { _ in try await persistence.insert(rock) }
 
-            case .identificationRejected:
+            case let .identificationRejected(imageData):
                 state.pendingImageData = nil
+                state.rejectedImageData = imageData
                 state.isIdentifying = false
                 state.isShowingNotARockAlert = true
                 return .none
 
             case .notARockAlertDismissed:
                 state.isShowingNotARockAlert = false
+                return .none
+
+            case .overrideRejectedAsRock:
+                guard state.rejectedImageData != nil, state.rocks.count < Self.maxRocks else {
+                    state.rejectedImageData = nil
+                    return .none
+                }
+                state.isShowingNotARockAlert = false
+                state.isPickingOverrideSpecies = true
+                return .none
+
+            case let .overrideSpeciesChosen(name):
+                guard let imageData = state.rejectedImageData,
+                      let species = RockSpecies.catalog.first(where: { $0.name == name }) else { return .none }
+                state.rejectedImageData = nil
+                state.isPickingOverrideSpecies = false
+                // Same path as a successful identification: the rock joins the roster and is saved.
+                return .send(.identificationFinished(
+                    species: species,
+                    imageData: imageData,
+                    id: uuid(),
+                    dateAdded: date()
+                ))
+
+            case .overrideCancelled:
+                state.rejectedImageData = nil
+                state.isPickingOverrideSpecies = false
                 return .none
 
             case let .deleteRequested(id):
