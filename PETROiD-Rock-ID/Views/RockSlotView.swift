@@ -16,6 +16,7 @@ struct RockSlotView: View {
     let state: RockSlotState
     let isStaged: Bool
     let action: () -> Void
+    var onDelete: (() -> Void)? = nil
 
     var body: some View {
         Button(action: action) {
@@ -23,6 +24,16 @@ struct RockSlotView: View {
         }
         .buttonStyle(PressableStyle())
         .disabled(isLocked)
+        .contextMenu {
+            if let onDelete {
+                Button(role: .destructive, action: onDelete) {
+                    Label("Delete Rock", systemImage: "trash")
+                }
+            }
+        }
+        .accessibilityAction(named: "Delete Rock") {
+            onDelete?()
+        }
     }
 
     private var isLocked: Bool {

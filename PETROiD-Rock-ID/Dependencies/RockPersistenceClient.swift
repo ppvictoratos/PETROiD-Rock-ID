@@ -12,6 +12,7 @@ struct RockPersistenceClient: Sendable {
     var fetchAll: @Sendable () async throws -> [RockRecord]
     var insert: @Sendable (RockRecord) async throws -> Void
     var update: @Sendable (RockRecord) async throws -> Void
+    var delete: @Sendable (RockRecord.ID) async throws -> Void
 }
 
 extension RockPersistenceClient: DependencyKey {
@@ -20,14 +21,16 @@ extension RockPersistenceClient: DependencyKey {
         return RockPersistenceClient(
             fetchAll: { try await store.fetchAll() },
             insert: { try await store.insert($0) },
-            update: { try await store.update($0) }
+            update: { try await store.update($0) },
+            delete: { try await store.delete(id: $0) }
         )
     }()
 
     static let testValue = RockPersistenceClient(
         fetchAll: { [] },
         insert: { _ in },
-        update: { _ in }
+        update: { _ in },
+        delete: { _ in }
     )
 
     static let previewValue = testValue

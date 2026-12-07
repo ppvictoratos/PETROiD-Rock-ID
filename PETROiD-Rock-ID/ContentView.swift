@@ -60,6 +60,19 @@ struct ContentView: View {
         } message: {
             Text("Try another photo with the rock in clear view.")
         }
+        .confirmationDialog(
+            "Delete this rock?",
+            isPresented: Binding(
+                get: { store.rockPendingDeletion != nil },
+                set: { if !$0 { store.send(.deleteCancelled) } }
+            ),
+            titleVisibility: .visible
+        ) {
+            Button("Delete", role: .destructive) { store.send(.deleteConfirmed) }
+            Button("Cancel", role: .cancel) { store.send(.deleteCancelled) }
+        } message: {
+            Text("It will be removed from your roster along with its photo and wins.")
+        }
         .sheet(
             item: Binding(
                 get: { store.battleResult },
@@ -96,7 +109,8 @@ struct ContentView: View {
                 RockSlotView(
                     state: slotState(at: index),
                     isStaged: isStaged(at: index),
-                    action: { store.send(.slotTapped(index)) }
+                    action: { store.send(.slotTapped(index)) },
+                    onDelete: deleteAction(at: index)
                 )
             }
         }
@@ -214,6 +228,12 @@ struct ContentView: View {
         } else {
             return .locked
         }
+    }
+
+    private func deleteAction(at index: Int) -> (() -> Void)? {
+        guard index < store.rocks.count else { return nil }
+        let id = store.rocks[index].id
+        return { store.send(.deleteRequested(id)) }
     }
 
     private func isStaged(at index: Int) -> Bool {

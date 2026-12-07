@@ -26,6 +26,7 @@ struct RockBattleFeature {
         var isIdentifying = false
         var pendingImageData: Data?
         var isShowingNotARockAlert = false
+        var rockPendingDeletion: RockRecord.ID?
         var isBattling = false
         var isOpponentNearby = false
         var battleResult: BattleResult?
@@ -45,6 +46,9 @@ struct RockBattleFeature {
         case nearbyUpdated(Bool)
         case identificationRejected
         case notARockAlertDismissed
+        case deleteRequested(RockRecord.ID)
+        case deleteCancelled
+        case deleteConfirmed
         case contributeTapped
         case contribution(PresentationAction<ContributionFeature.Action>)
         case battleButtonTapped
@@ -155,6 +159,24 @@ struct RockBattleFeature {
                 state.isShowingNotARockAlert = false
                 return .none
 
+            case let .deleteRequested(id):
+                guard state.rocks[id: id] != nil else { return .none }
+                state.rockPendingDeletion = id
+                return .none
+
+            case .deleteCancelled:
+                state.rockPendingDeletion = nil
+                return .none
+
+            case .deleteConfirmed:
+                guard let id = state.rockPendingDeletion else { return .none }
+                state.rockPendingDeletion = nil
+                state.rocks.remove(id: id)
+                if state.stagedRockID == id {
+                    state.stagedRockID = nil
+                }
+                return .run { _ in try await persistence.delete(id) }
+
             case .contributeTapped:
                 state.contribution = ContributionFeature.State(
                     candidates: IdentifiedArray(uniqueElements: state.rocks.filter(ContributionFeature.isContributable))
@@ -193,16 +215,15 @@ struct RockBattleFeature {
                 state.battleResult = BattleResult(
                     id: resultID,
                     playerName: player.name,
+                    playerImageData: player.imageData,
                     playerHardnessLabel: player.hardnessLabel,
                     opponentName: opponent.name,
                     opponentHardnessLabel: opponent.hardnessLabel,
                     playerWon: playerWon
                 )
 
-                return .run { _ in
-                    await soundClient.playCrack()
-                    try await persistence.update(player)
-                }
+                // The crack sound plays on the impact frame of BattleResultView, not here.
+                return .run { _ in try await persistence.update(player) }
 
             case .battleResultDismissed:
                 state.battleResult = nil

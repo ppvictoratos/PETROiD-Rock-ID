@@ -44,6 +44,14 @@ actor SwiftDataRockStore {
         try context.save()
     }
 
+    func delete(id targetID: UUID) throws {
+        let context = ModelContext(container)
+        let descriptor = FetchDescriptor<RockEntity>(predicate: #Predicate { $0.id == targetID })
+        guard let entity = try context.fetch(descriptor).first else { return }
+        context.delete(entity)
+        try context.save()
+    }
+
     func fetchContributions() throws -> [Contribution] {
         let context = ModelContext(container)
         let descriptor = FetchDescriptor<ContributionEntity>(sortBy: [SortDescriptor(\.dateSubmitted)])
